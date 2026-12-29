@@ -52,11 +52,10 @@ try {
     $attendants_stmt->execute();
     $attendants = $attendants_stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // 5. دليل المعدات مع المخزون والفترات الزمنية (Equipment Directory)
-    // ملاحظة: إذا جدول equipment ما فيه عمود availability_window، غيّري السطر لـ 'Standard Lab Hours' AS availability_window
+    // 5. دليل المعدات مع المخزون والفترات الزمنية (آمن بدون الاعتماد على عمود availability_window)
     $equipment_stmt = $conn->prepare("
         SELECT e.id, e.name, c.name AS category_name, lb.name AS lab_name,
-               e.total_stock, e.availability_window
+               e.total_stock, 'Standard Lab Hours' AS availability_window
         FROM equipment e
         JOIN categories c ON e.category_id = c.id
         JOIN labs lb ON e.lab_id = lb.id
@@ -80,4 +79,3 @@ try {
         "message" => "Failed to load admin analytics: " . $e->getMessage()
     ]);
 }
-?>
